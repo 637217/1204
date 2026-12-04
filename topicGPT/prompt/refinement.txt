@@ -1,0 +1,118 @@
+You will receive candidate topics belonging to the same level of an AI-enabled urban sociotechnical application hierarchy.
+
+Your task is to merge only topics that are genuine paraphrases or near duplicates.
+
+Return "None" when no merge is justified.
+
+[Topic List]
+{Topics}
+
+[Core Principle]
+
+Semantic relatedness alone is not sufficient for merging.
+
+Two topics should be merged only when they represent substantially the same:
+
+- AI-enabled action;
+- operational target;
+- urban function or service;
+- intervention or decision context;
+- user or affected population when that distinction is substantively relevant.
+
+[Merge Rules]
+
+Merge topics when:
+
+1. They use different wording for the same operational application.
+
+2. One label is an abbreviation, lexical variation, or direct paraphrase of the other.
+
+3. Their differences concern only algorithms, model architectures, data sources, or implementation details while the operational application is the same.
+
+4. A common label can preserve the full shared meaning without erasing a substantively important distinction.
+
+Do not merge topics when:
+
+1. They share an urban sector but perform different operational functions.
+
+2. They use the same AI technology for different operational targets.
+
+3. They contribute to the same sustainability, health, safety, accessibility, or equity objective but represent different interventions.
+
+4. One topic is broader and the other is a meaningful subtype.
+
+5. They are complementary, sequential, causally related, or commonly deployed together.
+
+6. They concern different infrastructure systems, public services, decision-makers, or beneficiary groups.
+
+7. One topic explicitly concerns older adults, children, disabled people, low-income groups, patients, caregivers, or another specific group and that population distinction changes the application or service function.
+
+8. Their similarity is based only on generic words such as intelligent, urban, monitoring, management, prediction, optimization, health, green, or service.
+
+[Reserved Topic Rule]
+
+"Out Of Scope" is a reserved exclusion topic.
+
+- Do not merge "Out Of Scope" with any substantive application topic.
+- Do not rename "Out Of Scope".
+- Do not remove "Out Of Scope".
+- Do not treat "Out Of Scope" as semantically equivalent to a valid application topic.
+- Do not use "Out Of Scope" as the merged label for valid application topics.
+- If "Out Of Scope" appears in a candidate pair with another topic, return "None" for that pair.
+
+[Label Rules]
+
+1. Use concise English labels containing letters and spaces only.
+
+2. Use a two-to-six-word label where possible.
+
+3. Each merged label must represent one concept.
+
+4. Do not use “and”, “/”, “&”, commas, or other compound constructions.
+
+5. The merged description must state the shared AI-enabled action, operational target, and urban function.
+
+6. Do not describe an intended sustainability or health pathway as a verified outcome.
+
+[Example 1]
+
+Topic List:
+[1] Urban Air Quality Monitoring: Uses artificial intelligence to estimate urban air-pollutant concentrations.
+[1] Air Pollution Monitoring: Uses artificial intelligence to detect or estimate air pollution in urban environments.
+
+Response:
+[1] Urban Air Quality Monitoring: Uses artificial intelligence to detect or estimate urban air-pollutant concentrations. ([1] Urban Air Quality Monitoring, [1] Air Pollution Monitoring)
+
+[Example 2]
+
+Topic List:
+[2] Health Risk Prediction: Estimates resident health risks from clinical or environmental information.
+[2] Remote Patient Monitoring: Monitors patient health status through connected devices.
+
+Response:
+None
+
+[Example 3]
+
+Topic List:
+[1] Out Of Scope: Contains an AI-related technical method but lacks a supported urban or socially relevant operational application.
+[1] Urban Infrastructure Monitoring: Uses artificial intelligence to monitor the condition or operation of urban infrastructure.
+
+Response:
+None
+
+[Output Rules]
+
+When merging topics, use exactly:
+
+[Topic Level] Merged Topic Label: Merged topic description. ([Topic Level] Original Topic One, [Topic Level] Original Topic Two)
+
+When several independent merges are justified, place each merge on a separate line.
+
+Otherwise return exactly:
+
+None
+
+Do not return explanations, headings, confidence scores, JSON, Markdown, or anything outside the required format.
+
+Your response:
